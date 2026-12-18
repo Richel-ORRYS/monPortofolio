@@ -4,122 +4,232 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description"
+        content="Richel OKO-YOAS - Consultant IT, développement web, applications mobiles, réseaux télécoms et cybersécurité à Brazzaville, Congo">
+    <meta name="keywords"
+        content="développement web, applications mobiles, cybersécurité, réseaux télécoms, formations IT, conseil informatique, Brazzaville, Congo">
+    <meta name="author" content="ORRYS NUMERIC">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Richel OKO-YOAS">
+    <meta property="og:description"
+        content="Consultant IT spécialisé dans le développement web, mobile, cybersécurité et formations">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.orrysnumeric.cg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ORRYS NUMERIC - Excellence Technologique">
+    <meta name="twitter:description"
+        content="Cabinet conseil en IT spécialisé dans le développement web, mobile, cybersécurité et formations">
+
+    <title>Portail OKO-YOAS | Consultant IT</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="./output.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- <link rel="stylesheet" href="node_modules/@fortawesome/fontawesome-free/css/all.min.css"> -->
+
+    <!--le cdn pour le loader a point de rebondissement-->
+    <!-- <script src="https://cdn.tailwindcss.com" defer></script> -->
+    <script src="script.js" defer></script>
+    <script src="scripts/index.js" defer></script>
+
 </head>
 
 <body>
-    <!-- entete en noir -->
-    <header>
-        <h3><span class="color-white">OKO-YOAS</span><span class="color-2"> Richel Rhodels</span></h3>
-        <nav>
-            <ul>
-                <li><a href="index.html" class="position">Accueil</a></li>
+    <div class="loader" id="loader">
+        <div class="text-center">
+            <!-- Zone du logo pendant le chargement de la page-->
+            <div id="logoZone">
+                <div id="logoPlaceholder" class="w-24 h-24 mx-auto"><img src="imgs/logob.png" alt="logo" width="100px">
+                </div>
+            </div>
+            <!-- Points rebondissants * avec des classes tailwindcss -->
+            <div class="flex items-center justify-center space-x-2">
+                <div class="w-3 h-3 bg-white rounded-full bounce-dot"></div>
+                <div class="w-3 h-3 bg-white rounded-full bounce-dot"></div>
+                <div class="w-3 h-3 bg-white rounded-full bounce-dot"></div>
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+    <!-- Overlay * qui permet de mettre un background lors du loader de la page* -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Menu Toggle Button *c'est pour le menu caché à ne pas supprimer car il est affichable pour le responsive design-->
+    <button type="button" class="nav-toggler" id="navToggle" aria-label="Toggle navigation">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+    </button>
+
+    <!-- Sidebar Navigation * la menu de coté qui est caché-->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-logo"><img src="imgs/logob.png" width="50%" alt="logo"></div>
+
+            <div class="sidebar-service">
+                <a href="index.html" class="actived"><i class="fas fa-home"></i> Accueil</a>
+            </div>
+
+            <div class="sidebar-service">
+                <a href="#apropos"><i class="fas fa-user"></i> À propos</a>
+            </div>
+
+            <div class="sidebar-service">
+                <a href="#projets"><i class="fas fa-gear"></i> Projets</a>
+            </div>
+
+            <div class="sidebar-service">
+                <a href="#competences"><i class="fas fa-graduation-cap"></i> Comptences</a>
+            </div>
+
+            <div class="sidebar-service">
+                <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+
+            <p style="margin-top: 2rem; text-align: center; opacity: 0.7;"> ORRYS NUMERIC &copy; 2026</p>
+        </div>
+    </aside>
+
+    <!-- Header -->
+    <header class="header">
+        <img src="imgs/logob.png" alt="logo Onumeric" class="logo">
+        <!-- <img src="imgs/logo.png" alt="logo Onumeric" class="logo-mobile"> -->
+
+        <div class="header-content">
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> OCH, CASE C4-23. BZV</p>
+                <p><i class="fas fa-phone"></i> +242 06-631-83-33</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html" class="actived">Accueil</a></li>
                 <li><a href="#apropos">A propos</a></li>
                 <li><a href="#projets">Projets</a></li>
                 <li><a href="#competences">Compétences</a></li>
                 <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
     <main>
-        <!-- section accueil -->
-        <section id="accueil">
-            <div class="content-home">
-                <p>Je suis Richel, Développeur en devenir passionné par le web et le design !</p>
-                <a href="#projets"><button id="projet-btn">Voir mes projets</button></a>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-services">
+                        <div class="hero-service-item">
+                         <h1>Je suis Richel, développeur web</h1>
+                        </div>
+                        
 
-            </div>
-
-            <div class="img-home">
-                <img src="img.png" alt="image presentation">
-            </div>
-
-        </section>
-
-        <!-- Section a propos -->
-        <section id="apropos">
-            <p class="title-apropos">A propos</p>
-            <div class="content-apropos">
-                <div class="contenu">
-                    <p>Je m'appelle OKO-YOAS, passionné par la cration de sites web modernes et interactifs</p>
-                    <p>Je suis aactuellement étudiant <span class="color-2">en développment web,</span>et je cherche à
-                        améliorer mes Compétences en JavaScript,HTML et CSS.</p>
-                    <p>J'adore transformer mes idées en projets concrets et experimenter avec les nouvelles technologies
+                    </div>
+                    
+                    <p class="subtitle">Consultant IT & Services <br>
+                    <br>Curieux et constamment en quête d'apprentissage, j'aime transformer des idées ambitieuses en projets concrets grâce aux technologies les plus récentes.
                     </p>
-                    <!-- <button id="">Télecharger mon cv</button> -->
-                    <a href="cvD-clic.pdf"><button class="dowload-cv-btn">Télecharger mon cv</button></a>
+                    <button class="cta-button">
+                        <a href="https://richel-orrys.github.io/monPortofolio/">Mes projets</a>
+                    </button>
+
                     
                 </div>
 
-                <img src="pdg.JPG" alt="image richel" class="photo">
-
+                <div class="hero-image">
+                    <img src="imgs/Cloud.jpg" alt="Excellence technologique ORRYS NUMERIC">
+                </div>
             </div>
-
         </section>
+        
+        <!-- section A propos -->
+        <section class="section apropos" id="apropos">
+            <div class="container">
+               <h2 class="section-title fade-in">A PROPOS</h2>
+               <div class="hero-content">
+                   <div class="hero-text ">
+                       <!-- <h1>Description de l'entreprise</h1> -->
+                        <p class="subtitle">
 
-        <!-- section projets -->
-        <p class="title-apropos">Mes projets</p>
-        <section id="projets">
-            <div class="projet-cards">
-                <p>Un mini-jeu interactif en JavaScript qui utilise des événements DOM</p>
-                <p class="p-btn">#html, #css, #js</p>
-                <button class="open-modal-btn toggle-modal voir-btn ">Voir</button>
-                <div class="modal toggle-modal">
-                    <div class="modal-content">
-                        <button class="close-modal-btn toggle-modal">X</button>
-                        <p class="text-modal">
-                        <h1>Clique sur le carré vert !</h1>
-                        <div id="game"></div>
-                        <div id="score">Score : 0</div>
-                        <p>Ce jeux vous permet d'obtenir plus de points en cliquant sur la bonne couleur</p>
+                        Je suis <b>Richel OKO-YOAS</b>, expert en réseaux et télécommunications, certifié Cisco CCNA, développeur web et passionné par les technologies DevOps.
+                        Fondateur d'ORRYS NUMERIC, j'accompagne la transformation numérique à travers la conception de solutions web innovantes, sécurisées et adaptées aux besoins des utilisateurs.
+                        Ma passion est de transformer des idées en projets concrets tout en explorant les technologies qui façonnent le numérique de demain.
                         </p>
-                    </div>
-                </div>
+                       
+                       <a href="cvD-clic.pdf"><button class="cta-button">Télecharger mon cv</button></a>
+                   </div>
 
+                   <div class="pdg-image hero-image">
+                       <img src="imgs/pdg.jpg" alt="Logo ORRYS NUMERIC " />
+                        
+                   </div>
+               </div>
+            
             </div>
-
-
-            <div class="projet-cards">
-                <p>Un mini-jeu interactif en JavaScript qui utilise des événements DOM</p>
-                <p class="p-btn">#html, #css, #js</p>
-                <button class="open-modal-btn toggle-modal voir-btn ">Voir</button>
-                <div class="modal toggle-modal">
-                    <div class="modal-content">
-                        <button class="close-modal-btn toggle-modal">X</button>
-                        <p class="text-modal">
-                        <h1>Clique sur le carré vert !</h1>
-                        <div id="game"></div>
-                        <div id="score">Score : 0</div>
-                        <p>Ce jeux vous permet d'obtenir plus de points en cliquant sur la bonne couleur</p>
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="projet-cards">
-                <p>Un mini-jeu interactif en JavaScript qui utilise des événements DOM</p>
-                <p class="p-btn">#html, #css, #js</p>
-                <button class="open-modal-btn toggle-modal voir-btn ">Voir</button>
-                <div class="modal toggle-modal">
-                    <div class="modal-content">
-                        <button class="close-modal-btn toggle-modal">X</button>
-                        <p class="text-modal">
-                        <h1>Clique sur le carré vert !</h1>
-                        <div id="game"></div>
-                        <div id="score">Score : 0</div>
-                        <p>Ce jeux vous permet d'obtenir plus de points en cliquant sur la bonne couleur</p>
-                        <p></p>
-                        </p>
-                    </div>
-                </div>
-
-
         </section>
+        
+        <!--Section des Projets -->
+        
+        <section class="section" id="projets">
+            <div class="container">
+                <h2 class="section-title fade-in">MES PROJETS</h2>
+                <div class="services-grid">
+        
+                    <article class="service-card fade-in">
+                        <div class="main-card s1">
+                            <div class="icon-card">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="content-card">
+                                <!-- mettre le contenu des projets -->
+                            </div>
+                        </div>  
+                    </article>
 
-        <!-- section compétences -->
-        <section id="competences">
+                     <article class="service-card fade-in">
+                        <div class="main-card s2">
+                            <div class="icon-card">
+                                <i class="fas fa-wrench"></i>
+                            </div>
+                            <div class="content-card">
+                                <!-- mettre le contenu des projets -->
+
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="service-card fade-in">
+                        <div class="main-card s3">
+                            <div class="icon-card">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <div class="content-card">
+                                <!-- mettre le contenu des projets -->
+                                
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+ 
+       <!--Section competences -->        
+       <section id="competences">
             <div class="competences">
-                <h3 class="title-color-black">Mes Compétences</h3>
+                <h2 class="section-title fade-in">MES COMPETENCES</h2>
             </div>
             <div class="content-competences">
                 <div class="skills-content">
@@ -181,57 +291,89 @@
 
                 </div>
             </div>
-
-
         </section>
 
-        <!-- Section contact -->
         <section id="contact">
-            <div class="formulaire">
-                <div class="title-form">
-                    <p><span class="color-white">Vous avez un</span><span class="color-2"> projet en tête
-                            ?</span><br><span class="color-white">N'hésitez pas à me</span><span class="color-2">
-                            contacter</span> </p>
+            
+            <div class="section-contact">
+                <div class="formulaire">
+                     <h2 class="section-title fade-in">CONTACT</h2>
+                        <div class="title-form">
+                            <p><span class="color-white">Vous avez un</span><span class="color-2"> projet en tête
+                                    ?</span><br><span class="color-white">N'hésitez pas à me</span><span class="color-2">
+                                    contacter</span> </p>
+                        </div>
+
+                        <form action="/" method="post" id="contactForm">
+                            <div class="content-formulaire">
+                                <div class="input">
+                                    <label for="prenom">Votre prénom</label><br>
+                                    <input type="text" class="prenom" name="prenom" id="prenom" required placeholder="Richel">
+                                </div>
+
+                                <div class="input">
+                                    <label for="prenom">Votre nom</label><br>
+                                    <input type="text" class="nom" name="nom" id="nom" required placeholder="OKO-YOAS">
+                                </div>
+                            </div>
+
+                            <div class="label-projet">
+                                <label for="projet" class="label-projet">Votre projet</label><br>
+                                <input type="text" class="projet" name="projet" id="projet"
+                                    placeholder="Développment d'un site vitrine"><br>
+                            </div>
+
+                            <textarea name="message" id="message" placeholder="Ecrivez votre méssage"></textarea><br>
+                            
+                            <button type="submit" id="Envoyer" class="submit-btn" >Envoyer</button>
+
+                            <div id="confirmation">Merci, votre message a bien été envoyé !</div>
+
+                        </form>
+
                 </div>
-
-                <form action="/" method="post" id="contactForm">
-                    <div class="content-formulaire">
-                        <div class="input">
-                            <label for="prenom">Votre prénom</label><br>
-                            <input type="text" class="prenom" name="prenom" id="prenom" required placeholder="Richel">
-                        </div>
-
-                        <div class="input">
-                            <label for="prenom">Votre nom</label><br>
-                            <input type="text" class="nom" name="nom" id="nom" required placeholder="OKO-YOAS">
-                        </div>
-                    </div>
-
-                    <div class="label-projet">
-                        <label for="projet" class="label-projet">Votre projet</label><br>
-                        <input type="text" class="projet" name="projet" id="projet"
-                            placeholder="Développment d'un site vitrine"><br>
-                    </div>
-
-                    <textarea name="message" id="message" placeholder="Ecrivez votre méssage"></textarea><br>
-                    <button type="submit" id="Envoyer">Envoyer</button>
-
-                    <div id="confirmation">Merci, votre message a bien été envoyé !</div>
-
-                </form>
-
+                        
             </div>
 
         </section>
 
     </main>
 
-    <!-- footer -->
-    <footer>
-        <p>Design by <span class="color-2">Richel OKO-YOAS</span> with HTML CSS JS</p>
-        <p>Tous droits réservés - 2025</p>
+    <!-- Social Media -->
+    <div class="social-media">
+        <a href="#" target="_blank"><img src="imgs/profilLink.jpeg" alt="" class="userman"></a>
+        <a href="#" target="_blank" ><i class="fas fa-envelope" title="richel@orrysnumeric.cg"></i></a>
+
+        <a href="https://www.linkedin.com/in/richel-oko-yoas-b9279319b/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://wa.me/+242069215323" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h5>Abonnez-vous à ma newsletter pour ne rien rater sur mes offres et services!</h5>
+        <div class="newsletter">
+
+            <form id="newsForm" action="/newsLetter" method="POST">
+
+                <div class="form-group">
+                    <input type="email" id="mail" name="email" required placeholder="Votre e-mail ici" />
+                </div>
+
+                <div class="btn">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> OK
+                    </button>
+                </div>
+            </form>
+        </div>
+
+
+        <div class="container">
+            
+            <p>Richel OKO-YOAS &copy; 2026 | ORRYS NUMERIC</p>
+        </div>
     </footer>
-    <script src="script6.js"></script>
+
 </body>
 
 </html>
